@@ -58,6 +58,76 @@ class PortableException(Exception):
     ...
 
 
+class SessionExpiredError(Exception):
+    """Raised when the session has expired."""
+    ...
+
+
+class UplinkDisconnectedError(Exception):
+    """Raised when the uplink connection is lost."""
+    ...
+
+
+class ExecutionTerminatedError(Exception):
+    """Raised when execution is terminated."""
+    ...
+
+
+class TimeoutError(Exception):
+    """Raised when a server call times out."""
+    ...
+
+
+class InternalError(Exception):
+    """Raised when an internal server error occurs."""
+    ...
+
+
+class RuntimeUnavailableError(Exception):
+    """Raised when the runtime is unavailable."""
+    ...
+
+
+class QuotaExceededError(Exception):
+    """Raised when a quota is exceeded."""
+    ...
+
+
+class NoServerFunctionError(Exception):
+    """Raised when a server function is not found."""
+    ...
+
+
+class PermissionDenied(Exception):
+    """Raised when permission is denied."""
+    ...
+
+
+class InvalidResponseError(Exception):
+    """Raised when an invalid response is received."""
+    ...
+
+
+class ServiceNotAdded(Exception):
+    """Raised when a required service is not added to the app."""
+    ...
+
+
+class BackgroundTaskError(Exception):
+    """Raised when a background task encounters an error."""
+    ...
+
+
+class BackgroundTaskKilled(Exception):
+    """Raised when a background task is killed."""
+    ...
+
+
+class BackgroundTaskNotFound(Exception):
+    """Raised when a background task is not found."""
+    ...
+
+
 # ============================================================================
 # Capabilities
 # ============================================================================
