@@ -73,7 +73,7 @@ For a package module, check its `__init__.py`:
 anvil --json validate server_code/<Package>/__init__.py
 ```
 
-- Use `$app-testing` to exercise changed server behavior in the agent's running environment.
+- Use `$app-testing` to write and run server tests for changed server behavior.
 
 ## Notes
 
