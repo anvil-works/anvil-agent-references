@@ -201,7 +201,7 @@ attrs:
               all the handlers for this event
         isBuiltin: true
         $inherit:
-          - anvil.component instance
+          - anvil.Component instance
         anvilComponent:
           events:
             - name: click
@@ -313,7 +313,7 @@ attrs:
           optional: true
     isBuiltin: true
     bases:
-      - $ref: anvil.component
+      - $ref: anvil.Component
     helpLink: m3.toggleiconbutton
     clientOnly: true
   InteractiveCard: &ref_617
