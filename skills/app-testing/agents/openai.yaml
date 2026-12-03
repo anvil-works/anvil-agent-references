@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Testing"
+  short_description: "Write and run Anvil tests with anvil test"
+  default_prompt: "Use $app-testing to test Anvil app changes."

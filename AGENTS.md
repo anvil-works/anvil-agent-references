@@ -16,9 +16,10 @@ When a skill refers to host-provided Anvil resources, use the resources from thi
 
 Skill-local `references/...` paths are resolved relative to the active skill directory.
 
-## Validation
+## Validation and Testing
 
-Validate supported app files with `anvil --json validate <path>`. Validate `anvil.yaml`, HTML or YAML form templates under `client_code/`, and Python files under `client_code/` or `server_code/`.
+- Validate supported app files with `anvil --json validate <path>`. Validate `anvil.yaml`, HTML or YAML form templates under `client_code/`, and Python files under `client_code/` or `server_code/`.
+- Run Pytest server tests under `tests/server_tests/` with `anvil test` (use the `app-testing` skill).
 
 ## Editing Boundaries
 
@@ -35,4 +36,5 @@ Use these public skills for Anvil work:
 - `data-models` - Data Table model classes, live rows, buffering/drafts, Data Bindings, and server methods.
 - `client-modules` - client modules (Python only, not forms).
 - `server-code` - server modules.
+- `app-testing` - Pytest server tests under `tests/server_tests/` with `anvil test`.
 - `anvil-yaml` - `anvil.yaml`.

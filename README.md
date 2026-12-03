@@ -26,6 +26,7 @@ For manual setup, symlink the skills you want into a Codex skill directory:
 ```sh
 mkdir -p ~/.agents/skills
 ln -s /path/to/anvil-agent-references/skills/server-code ~/.agents/skills/server-code
+ln -s /path/to/anvil-agent-references/skills/app-testing ~/.agents/skills/app-testing
 ln -s /path/to/anvil-agent-references/skills/client-forms ~/.agents/skills/client-forms
 ln -s /path/to/anvil-agent-references/skills/data-models ~/.agents/skills/data-models
 ```
@@ -40,7 +41,7 @@ Load this checkout as a Claude Code plugin while testing:
 claude --plugin-dir /path/to/anvil-agent-references
 ```
 
-Claude exposes plugin skills with the `anvil:` namespace, for example `/anvil:server-code`, `/anvil:client-forms`, and `/anvil:data-models`.
+Claude exposes plugin skills with the `anvil:` namespace, for example `/anvil:server-code`, `/anvil:app-testing`, `/anvil:client-forms`, and `/anvil:data-models`.
 
 The plugin installs the Anvil skills only. Claude Code does not read `CLAUDE.md` from the plugin checkout while it is working in a separate app. To make these resource paths always available, add a project `CLAUDE.md` that imports this repository's `CLAUDE.md`, or copy the relevant sections into the app project's own `CLAUDE.md`.
 
@@ -49,6 +50,7 @@ For standalone setup, symlink the skills you want into a Claude skill directory:
 ```sh
 mkdir -p ~/.claude/skills
 ln -s /path/to/anvil-agent-references/skills/server-code ~/.claude/skills/server-code
+ln -s /path/to/anvil-agent-references/skills/app-testing ~/.claude/skills/app-testing
 ln -s /path/to/anvil-agent-references/skills/client-forms ~/.claude/skills/client-forms
 ln -s /path/to/anvil-agent-references/skills/data-models ~/.claude/skills/data-models
 ```

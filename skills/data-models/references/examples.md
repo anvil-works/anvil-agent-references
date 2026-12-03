@@ -16,7 +16,6 @@ import anvil.server
 import anvil.users
 from anvil.tables import app_tables
 
-
 class Task(
     app_tables.tasks.Row,
     buffered=True,
@@ -61,7 +60,6 @@ Import the model module when the app starts and from server modules that touch t
 # client_code/Home/__init__.py
 from .. import TaskModels
 
-
 class Home(HomeTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
@@ -81,7 +79,6 @@ import anvil.server
 from anvil.tables import app_tables
 
 import TaskModels
-
 
 class Task(TaskModels.Task):
     @anvil.server.server_method(require_user=True)
@@ -122,7 +119,6 @@ Use Python for actions, not for copying bound field values into components:
 ```python
 # client_code/TaskRow/__init__.py
 import anvil
-
 
 class TaskRow(TaskRowTemplate):
     def __init__(self, **properties):
