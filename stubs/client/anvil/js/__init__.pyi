@@ -6,7 +6,7 @@
 
 [Anvil Docs](https://anvil.works/docs/client/customisation/javascript)"""
 
-from typing import Any, Callable, TypeVar
+from typing import Any, Awaitable, Callable, TypeVar, overload
 
 from anvil import BlobMedia, Component
 
@@ -14,12 +14,21 @@ from anvil import BlobMedia, Component
 from . import window
 
 _F = TypeVar("_F", bound=Callable[..., Any])
+_T = TypeVar("_T")
+_ElemT = TypeVar("_ElemT", bound=window.Element)
 
 
 class ProxyType:
     """The type of a JavaScript object when accessed in Python code."""
 
-    ...
+    def get(self, key: str, default: Any = None, /) -> Any: ...
+    def keys(self) -> list[str]: ...
+    def __getitem__(self, key: Any, /) -> Any: ...
+    def __setitem__(self, key: Any, value: Any, /) -> None: ...
+    def __delitem__(self, key: Any, /) -> None: ...
+    def __contains__(self, key: Any, /) -> bool: ...
+    def __getattr__(self, name: str) -> Any: ...
+    def __setattr__(self, name: str, value: Any) -> None: ...
 
 
 class ExternalError(Exception):
@@ -33,6 +42,9 @@ class ExternalError(Exception):
     """The original Javascript error that was raised."""
 
 
+@overload
+def await_promise(js_promise: Awaitable[_T], /) -> _T: ...
+@overload
 def await_promise(js_promise: Any, /) -> Any:
     """Await the result of a Javascript Promise in Python.
 
@@ -64,6 +76,9 @@ def call(js_function_or_name: Any, /, *args: Any) -> Any:
     ...
 
 
+@overload
+def get_dom_node(component: _ElemT, /) -> _ElemT: ...
+@overload
 def get_dom_node(component: Component, /) -> window.HTMLElement:
     """Returns the Javascript DOM node for an Anvil component.
 
@@ -80,6 +95,9 @@ def get_dom_node(component: Component, /) -> window.HTMLElement:
     ...
 
 
+@overload
+def new(js_class: type[_T], /, *args: Any) -> _T: ...
+@overload
 def new(js_class: Any, /, *args: Any) -> Any:
     """Given a Javascript class (aka function object) that's been passed into Python, construct a new instance of it.
 
