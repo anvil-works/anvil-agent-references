@@ -3,7 +3,7 @@
 #   pnpm -F docs build
 #
 # DOM declarations adapted from webtypy - https://github.com/pyodide/webtypy
-# Maintained here; generate the client stubs with doc/anvil-api-stubs/generate-stubs.mjs
+# Maintained here; generate the client stubs with doc/anvil-api-stubs/generate-stubs.ts
 #
 """The anvil.js.window module provides access to the browser's window object.
 
